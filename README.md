@@ -9,7 +9,7 @@
 An agent writes what to add and what to cut, as JSON. The engine makes one closed solid, names every part and labels it.<br>
 Ask how a heart works, and the agent can build one you can turn and cut open.
 
-<img src="https://img.shields.io/badge/licence-MIT-1d2430?style=flat-square" alt="MIT licence"> <img src="https://img.shields.io/badge/three.js-r128-1d2430?style=flat-square" alt="three.js r128"> <img src="https://img.shields.io/badge/build_step-none-1d2430?style=flat-square" alt="No build step">
+<a href="https://github.com/mzyazuan12/ren3d/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/mzyazuan12/ren3d/test.yml?style=flat-square&label=tests" alt="Test status"></a> <img src="https://img.shields.io/badge/licence-MIT-1d2430?style=flat-square" alt="MIT licence"> <img src="https://img.shields.io/badge/three.js-r128-1d2430?style=flat-square" alt="three.js r128"> <img src="https://img.shields.io/badge/build_step-none-1d2430?style=flat-square" alt="No build step">
 
 <a href="#get-started"><img src="https://img.shields.io/badge/Get_started-c8453b?style=for-the-badge" height="40" alt="Get started"></a> <a href="https://mzyazuan12.github.io/ren3d/"><img src="https://img.shields.io/badge/Try_it_in_the_browser-1d2430?style=for-the-badge" height="40" alt="Try it in the browser"></a>
 

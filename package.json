@@ -1,7 +1,7 @@
 {
   "name": "ren3d",
   "version": "0.1.0",
-  "description": "A 3D engine that turns a short JSON list of shapes into a labelled figure you can turn and cut open.",
+  "description": "A 3D engine from scratch for AI agents to work with. A JSON list of shapes becomes a labelled figure you can turn and cut open.",
   "license": "MIT",
   "author": "zayan",
   "repository": "github:mzyazuan12/ren3d",

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ren3d: 3D figures from a list of shapes</title>
+<meta name="description" content="A 3D engine that turns a short JSON list of shapes into a labelled figure you can turn and cut open.">
+<link rel="icon" href="docs/logo.svg">
+<style>
+  :root { --ink:#1d2430; --soft:#5b6473; --line:#d8dde5; --page:#f3f5f8; --mark:#c8453b }
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; display:grid; grid-template:auto 1fr / minmax(0,1fr) minmax(300px,30vw); background:var(--page); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+  header { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; padding:14px 20px; border-bottom:1px solid var(--line) }
+  h1 { margin:0; font-size:20px }
+  nav { display:flex; flex-wrap:wrap; gap:4px }
+  button { min-height:40px; padding:0 14px; border:1px solid transparent; border-radius:6px; background:none; color:inherit; font:inherit; cursor:pointer }
+  button:hover { background:#e6eaf0 }
+  button[aria-pressed=true] { border-color:var(--ink) }
+  button:focus-visible, textarea:focus-visible, a:focus-visible { outline:2px solid var(--mark); outline-offset:2px }
+  header a { margin-left:auto; color:inherit }
+  main { position:relative; min-height:420px }
+  #stage { position:absolute; inset:0 }
+  aside { display:flex; flex-direction:column; gap:10px; padding:16px; border-left:1px solid var(--line); min-height:0 }
+  label { color:var(--soft) }
+  textarea { flex:1; min-height:240px; width:100%; padding:12px; border:1px solid var(--line); border-radius:6px; background:#fff; color:inherit; font:13px/1.5 ui-monospace,monospace; resize:none; tab-size:1 }
+  #draw { align-self:flex-start; background:var(--ink); color:#fff }
+  #said { margin:0; min-height:1.5em; color:var(--soft); font-size:14px; overflow-wrap:anywhere }
+  @media (max-width:800px) { body { grid-template:auto 60vh auto / 1fr } aside { border:0; border-top:1px solid var(--line) } textarea { height:50vh } }
+</style>
+<header>
+  <h1>ren3d</h1>
+  <nav aria-label="Figures"></nav>
+  <a href="https://github.com/mzyazuan12/ren3d">Code on GitHub</a>
+</header>
+<main><div id="stage"></div></main>
+<aside>
+  <label for="spec">The whole figure. Change a number and draw it again.</label>
+  <textarea id="spec" spellcheck="false"></textarea>
+  <button id="draw" type="button">Draw</button>
+  <p id="said" role="status"></p>
+</aside>
+<script src="src/index.js"></script>
+<script>
+  const FIGURES = { heart: "Heart", jet: "Jet engine", dna: "DNA", transistor: "Transistor", mug: "Mug" };
+  const [nav, stage, box, said] = ["nav", "#stage", "#spec", "#said"].map((q) => document.querySelector(q));
+  let figure = null, turn = 0;
+  async function draw() {
+    const mine = ++turn;
+    said.textContent = "Drawing…";
+    figure?.destroy(); figure = null; stage.replaceChildren();
+    try {
+      const spec = JSON.parse(box.value), from = performance.now();
+      await Ren3D.load();
+      const made = await Ren3D.create(stage, { background: "transparent", theme: "overlay", backdrop: "light", ...spec });
+      if (mine !== turn) return made.destroy();
+      figure = window.figure = made;
+      const facts = made.diagnostics();
+      said.textContent = `${facts.parts} ${facts.parts === 1 ? "part" : "parts"}, ${Math.round(performance.now() - from).toLocaleString("en")} ms. Drag to turn it.`;
+    } catch (error) { if (mine === turn) said.textContent = error.message; }
+  }
+  async function pick(name) {
+    for (const button of nav.children) button.setAttribute("aria-pressed", button.value === name);
+    history.replaceState(null, "", `#${name}`);
+    box.value = await (await fetch(`examples/figures/${name}.json`)).text();
+    draw();
+  }
+  for (const [value, words] of Object.entries(FIGURES)) nav.append(Object.assign(document.createElement("button"), { type: "button", value, textContent: words, onclick: () => pick(value) }));
+  document.querySelector("#draw").onclick = draw;
+  pick(FIGURES[location.hash.slice(1)] ? location.hash.slice(1) : "heart");
+</script>
+</html>

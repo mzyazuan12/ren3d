@@ -1,0 +1,13 @@
+{
+ "title": "Mug",
+ "view": { "from": [0.5, 0.35, 1] },
+ "parts": [
+  {
+   "id": "mug", "shape": "solid", "color": "#d9e2ec", "material": "ceramic", "blend": 0.05, "cutaway": { "axis": "z", "at": 0.35 },
+   "ops": [
+    { "add": "cylinder", "name": "cup", "radius": 1, "height": 2, "wall": 0.12, "open": "top", "round": 0.04, "inside": "#e0a458", "label": "Cup" },
+    { "add": "tube", "name": "handle", "path": [[0.95, 0.6, 0], [1.6, 0.5, 0], [1.6, -0.4, 0], [0.95, -0.5, 0]], "radius": 0.13, "label": "Handle" }
+   ]
+  }
+ ]
+}

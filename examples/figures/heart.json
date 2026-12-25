@@ -1,0 +1,372 @@
+{
+ "title": "Human heart – blood flow",
+ "units": "cm",
+ "size": [12, 14, 8],
+ "view": {
+  "from": [0.25, 0.15, 1]
+ },
+ "parts": [
+  {
+   "id": "heart",
+   "shape": "solid",
+   "color": "#a8433f",
+   "material": "skin",
+   "blend": 0.6,
+   "bumps": 0.015,
+   "cutaway": {
+    "axis": "z",
+    "at": 0.3
+   },
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "body",
+     "size": [8.5, 9, 6],
+     "at": [0.3, -1, 0],
+     "rotate": [0, 0, 28]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "apexmass",
+     "size": [4.5, 4, 4.5],
+     "at": [2.2, -4, 0],
+     "rotate": [0, 0, 35]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "atrialmass",
+     "size": [8, 3.6, 5],
+     "at": [-0.3, 2.4, -0.5]
+    },
+    {
+     "add": "tube",
+     "name": "svc",
+     "label": "Venae cavae",
+     "color": "#3d5fa8",
+     "path": [
+      [-2.8, 2, -0.3],
+      [-3, 4, -0.3],
+      [-3, 6.5, -0.3]
+     ],
+     "radius": 0.85,
+     "wall": 0.15,
+     "blend": 0.4,
+     "ends": "flat"
+    },
+    {
+     "add": "tube",
+     "name": "ivc",
+     "color": "#3d5fa8",
+     "path": [
+      [-2.8, 0, -0.5],
+      [-3, -2.5, -0.8],
+      [-3, -4.5, -0.8]
+     ],
+     "radius": 0.9,
+     "wall": 0.15,
+     "blend": 0.4,
+     "ends": "flat"
+    },
+    {
+     "add": "tube",
+     "name": "aorta",
+     "label": "Aorta",
+     "color": "#c0392b",
+     "path": [
+      [0.2, 1.5, 0],
+      [0, 4.5, 0],
+      [0.6, 6.2, -0.6],
+      [2.2, 6.4, -1.2],
+      [3, 5, -1.6],
+      [3, 1.5, -2]
+     ],
+     "radius": [1, 1, 0.95, 0.9, 0.85, 0.8],
+     "wall": 0.15,
+     "blend": 0.4,
+     "ends": "flat"
+    },
+    {
+     "add": "tube",
+     "name": "pa",
+     "label": "Pulmonary artery",
+     "color": "#4a6fc0",
+     "path": [
+      [-0.4, 1.5, 0.4],
+      [0.8, 3.8, 0.5],
+      [2, 4.6, 0.3],
+      [4.2, 4.6, -0.4]
+     ],
+     "radius": [0.95, 0.9, 0.85, 0.75],
+     "wall": 0.15,
+     "blend": 0.4,
+     "ends": "flat"
+    },
+    {
+     "add": "tube",
+     "name": "pv",
+     "label": "Pulmonary veins",
+     "color": "#c0392b",
+     "path": [
+      [2, 2.2, -1.5],
+      [3.8, 2.6, -1.7],
+      [5.4, 2.9, -1.8]
+     ],
+     "radius": 0.5,
+     "wall": 0.12,
+     "blend": 0.3,
+     "ends": "flat",
+     "repeat": {
+      "count": 2,
+      "offset": [0, -1.3, 0]
+     }
+    },
+    {
+     "cut": "ellipsoid",
+     "name": "ra",
+     "label": "Right atrium",
+     "color": "#3b5c9e",
+     "size": [3, 3, 2.6],
+     "at": [-2.5, 1.5, 0.3]
+    },
+    {
+     "cut": "ellipsoid",
+     "name": "la",
+     "label": "Left atrium",
+     "color": "#b03a35",
+     "size": [3, 2.6, 2.6],
+     "at": [1.9, 1.9, 0.3]
+    },
+    {
+     "cut": "ellipsoid",
+     "name": "rv",
+     "label": "Right ventricle",
+     "color": "#4a6ab0",
+     "size": [3.6, 4.4, 2.4],
+     "at": [-1.5, -1.6, 0.3],
+     "rotate": [0, 0, 30]
+    },
+    {
+     "cut": "ellipsoid",
+     "name": "lv",
+     "label": "Left ventricle",
+     "color": "#c4453e",
+     "size": [2, 4.6, 2.2],
+     "at": [2.2, -2.4, 0.3],
+     "rotate": [0, 0, 28]
+    },
+    {
+     "name": "tric_door",
+     "cut": "cylinder",
+     "color": "#4a6ab0",
+     "radius": 0.8,
+     "height": 1.2,
+     "at": [-2.2, 0, 0.3]
+    },
+    {
+     "name": "mitral_door",
+     "cut": "cylinder",
+     "color": "#c4453e",
+     "radius": 0.75,
+     "height": 1.2,
+     "at": [2, 0.3, 0.3]
+    },
+    {
+     "name": "pulm_door",
+     "cut": "cylinder",
+     "color": "#4a6ab0",
+     "radius": 0.7,
+     "height": 1.3,
+     "at": [-0.5, 1.1, 0.4],
+     "rotate": [0, 0, -30]
+    },
+    {
+     "name": "aortic_door",
+     "cut": "cylinder",
+     "color": "#c4453e",
+     "radius": 0.72,
+     "height": 1.3,
+     "at": [0.4, 0.9, 0.1],
+     "rotate": [0, 0, 15]
+    }
+   ]
+  },
+  {
+   "id": "right_arrows",
+   "shape": "flow",
+   "path": [
+    [-3, 6.2, 0.3],
+    [-2.6, 2.2, 0.3],
+    [-2.2, 0, 0.3],
+    [-1.6, -2.5, 0.3],
+    [-0.6, 0.5, 0.4],
+    [0.8, 3.8, 0.5],
+    [4.2, 4.6, -0.4]
+   ],
+   "count": 22,
+   "size": 0.22,
+   "kind": "arrow",
+   "color": "#2f6fe0"
+  },
+  {
+   "id": "left_arrows",
+   "shape": "flow",
+   "path": [
+    [5.4, 2.9, -1.8],
+    [2.2, 2, 0.3],
+    [2, 0.3, 0.3],
+    [2.2, -3, 0.3],
+    [0.6, 0.5, 0.1],
+    [0, 4.5, 0],
+    [2.2, 6.4, -1.2],
+    [3, 1.5, -2]
+   ],
+   "count": 22,
+   "size": 0.22,
+   "kind": "arrow",
+   "color": "#ff3b30"
+  },
+  {
+   "id": "tricuspid",
+   "shape": "valve",
+   "radius": 0.85,
+   "leaflets": 3,
+   "at": [-2.2, 0, 0.3],
+   "color": "#efe3c2",
+   "material": "skin",
+   "label": "Tricuspid valve"
+  },
+  {
+   "id": "pulm_valve",
+   "shape": "valve",
+   "radius": 0.72,
+   "leaflets": 3,
+   "at": [-0.5, 1.1, 0.4],
+   "rotate": [0, 0, -30],
+   "color": "#f4ead0",
+   "material": "skin",
+   "label": "Pulmonary valve"
+  },
+  {
+   "id": "mitral",
+   "shape": "valve",
+   "radius": 0.8,
+   "leaflets": 2,
+   "at": [2, 0.3, 0.3],
+   "color": "#efe3c2",
+   "material": "skin",
+   "label": "Mitral valve"
+  },
+  {
+   "id": "aortic_valve",
+   "shape": "valve",
+   "radius": 0.75,
+   "leaflets": 3,
+   "at": [0.4, 0.9, 0.15],
+   "rotate": [0, 0, 15],
+   "color": "#f4ead0",
+   "material": "skin",
+   "label": "Aortic valve"
+  }
+ ],
+ "animations": [
+  {
+   "part": "heart.ra",
+   "squeeze": {
+    "amount": 0.18,
+    "rpm": 70,
+    "phase": 0
+   },
+   "id": "motion1"
+  },
+  {
+   "part": "heart.la",
+   "squeeze": {
+    "amount": 0.18,
+    "rpm": 70,
+    "phase": 0
+   },
+   "id": "motion2"
+  },
+  {
+   "part": "heart.rv",
+   "squeeze": {
+    "amount": 0.22,
+    "rpm": 70,
+    "phase": 120
+   },
+   "id": "motion3"
+  },
+  {
+   "part": "heart.lv",
+   "squeeze": {
+    "amount": 0.22,
+    "rpm": 70,
+    "phase": 120
+   },
+   "id": "motion4"
+  }
+ ],
+ "steps": [
+  {
+   "id": "beat",
+   "highlight": [
+    "ra",
+    "la",
+    "rv",
+    "lv"
+   ],
+   "flow": {
+    "right_arrows": false,
+    "left_arrows": false
+   },
+   "set": {
+    "tricuspid.open": 0,
+    "mitral.open": 0,
+    "pulm_valve.open": 0,
+    "aortic_valve.open": 0
+   }
+  },
+  {
+   "id": "right_flow",
+   "flow": {
+    "right_arrows": true,
+    "left_arrows": false
+   },
+   "set": {
+    "tricuspid.open": 1,
+    "pulm_valve.open": 1,
+    "mitral.open": 0,
+    "aortic_valve.open": 0
+   },
+   "highlight": [
+    "svc",
+    "ra",
+    "tricuspid",
+    "rv",
+    "pulm_valve",
+    "pa"
+   ]
+  },
+  {
+   "id": "left_flow",
+   "flow": {
+    "right_arrows": true,
+    "left_arrows": true
+   },
+   "set": {
+    "mitral.open": 1,
+    "aortic_valve.open": 1,
+    "tricuspid.open": 0,
+    "pulm_valve.open": 0
+   },
+   "highlight": [
+    "pv",
+    "la",
+    "mitral",
+    "lv",
+    "aortic_valve",
+    "aorta"
+   ]
+  }
+ ]
+}

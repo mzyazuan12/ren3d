@@ -1,0 +1,398 @@
+{
+ "title": "DNA replication fork",
+ "units": "nm",
+ "size": [18, 7, 3],
+ "view": {
+  "from": [0.3, 0.25, 1]
+ },
+ "parts": [
+  {
+   "id": "helix",
+   "shape": "solid",
+   "label": "Parent helix",
+   "color": "#3a6fd0",
+   "material": "plastic",
+   "blend": 0.1,
+   "ops": [
+    {
+     "add": "helix",
+     "name": "strandA",
+     "radius": 0.8,
+     "height": 8,
+     "turns": 3,
+     "tube": 0.18,
+     "axis": "x",
+     "at": [5, 0, 0]
+    },
+    {
+     "name": "strandB",
+     "radius": 0.8,
+     "height": 8,
+     "turns": 3,
+     "tube": 0.18,
+     "axis": "x",
+     "at": [5, 0, 0],
+     "color": "#2a4fa0",
+     "add": "helix",
+     "rotate": [180, 0, 0]
+    },
+    {
+     "name": "rungs",
+     "radius": 0.07,
+     "height": 1.5,
+     "at": [1.6, 0, 0],
+     "repeat": {
+      "count": 15,
+      "offset": [0.52, 0, 0]
+     },
+     "color": "#9ab0d8",
+     "add": "cylinder",
+     "axis": "z"
+    },
+    {
+     "add": "tube",
+     "name": "topParent",
+     "path": [
+      [1, 0.6, 0],
+      [-1, 1.4, 0],
+      [-4, 2.2, 0],
+      [-8, 2.6, 0]
+     ],
+     "radius": 0.18,
+     "color": "#3a6fd0"
+    },
+    {
+     "add": "tube",
+     "name": "botParent",
+     "path": [
+      [1, -0.6, 0],
+      [-1, -1.4, 0],
+      [-4, -2.2, 0],
+      [-8, -2.6, 0]
+     ],
+     "radius": 0.18,
+     "color": "#2a4fa0"
+    }
+   ]
+  },
+  {
+   "id": "topo",
+   "shape": "solid",
+   "label": "Topoisomerase",
+   "color": "#9b59b6",
+   "material": "plastic",
+   "blend": 0.2,
+   "bumps": 0.02,
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "clampTop",
+     "size": [1.2, 1, 1.4],
+     "at": [6, 1.1, 0]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "clampBot",
+     "size": [1.2, 1, 1.4],
+     "at": [6, -1.1, 0]
+    },
+    {
+     "add": "capsule",
+     "name": "jaw",
+     "from": [6, 1, 0.8],
+     "to": [6, -1, 0.8],
+     "radius": 0.3
+    },
+    {
+     "cut": "cylinder",
+     "name": "channel",
+     "radius": 0.95,
+     "height": 2,
+     "axis": "x",
+     "at": [6, 0, 0]
+    }
+   ]
+  },
+  {
+   "id": "helicase",
+   "shape": "solid",
+   "label": "Helicase",
+   "color": "#e67e22",
+   "material": "plastic",
+   "blend": 0.15,
+   "bumps": 0.02,
+   "spin": 40,
+   "ops": [
+    {
+     "add": "torus",
+     "name": "ring",
+     "radius": 0.75,
+     "tube": 0.22,
+     "axis": "x",
+     "at": [1.2, 0, 0]
+    },
+    {
+     "add": "sphere",
+     "name": "subunits",
+     "radius": 0.36,
+     "at": [1.2, 0.75, 0],
+     "repeat": {
+      "radial": 6,
+      "axis": "x",
+      "center": [1.2, 0, 0]
+     }
+    },
+    {
+     "add": "cone",
+     "name": "wedge",
+     "radius": 0.3,
+     "radiusTop": 0.05,
+     "height": 0.7,
+     "axis": "x",
+     "at": [0.6, 0, 0],
+     "color": "#c96512"
+    }
+   ]
+  },
+  {
+   "id": "primase",
+   "shape": "solid",
+   "label": "Primase",
+   "color": "#16a085",
+   "material": "plastic",
+   "blend": 0.2,
+   "bumps": 0.03,
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "body",
+     "size": [0.9, 0.8, 0.8],
+     "at": [-1.9, -1.85, 0.3]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "lobe",
+     "size": [0.5, 0.5, 0.5],
+     "at": [-2.3, -1.5, 0.4]
+    }
+   ]
+  },
+  {
+   "id": "primer",
+   "shape": "solid",
+   "label": "RNA primer",
+   "color": "#e74c3c",
+   "ops": [
+    {
+     "add": "capsule",
+     "name": "newPrimer",
+     "from": [-2.1, -1.55, 0],
+     "to": [-2.9, -1.68, 0],
+     "radius": 0.2
+    },
+    {
+     "add": "capsule",
+     "name": "primer1",
+     "from": [-3.3, -1.75, 0],
+     "to": [-3.9, -1.84, 0],
+     "radius": 0.2
+    },
+    {
+     "add": "capsule",
+     "name": "primer2",
+     "from": [-5.4, -2.05, 0],
+     "to": [-6, -2.1, 0],
+     "radius": 0.2
+    }
+   ]
+  },
+  {
+   "id": "polLead",
+   "shape": "solid",
+   "label": "Polymerase (leading)",
+   "color": "#27ae60",
+   "material": "plastic",
+   "blend": 0.2,
+   "bumps": 0.03,
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "palm",
+     "size": [1.3, 1, 1.1],
+     "at": [-1.4, 1.7, 0]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "fingers",
+     "size": [0.6, 0.8, 0.6],
+     "at": [-1, 2.2, 0.3]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "thumb",
+     "size": [0.6, 0.8, 0.6],
+     "at": [-1.8, 2.2, 0.3]
+    },
+    {
+     "cut": "cylinder",
+     "name": "cleft",
+     "radius": 0.25,
+     "height": 2,
+     "axis": "x",
+     "at": [-1.4, 1.6, 0]
+    }
+   ]
+  },
+  {
+   "id": "leading",
+   "shape": "tube",
+   "path": [
+    [-8, 2, 0],
+    [-4, 1.7, 0],
+    [-1.6, 1.3, 0]
+   ],
+   "radius": 0.18,
+   "color": "#f1c40f",
+   "label": "Leading strand"
+  },
+  {
+   "id": "polLag",
+   "shape": "solid",
+   "label": "Polymerase (lagging)",
+   "color": "#2ecc71",
+   "material": "plastic",
+   "blend": 0.2,
+   "bumps": 0.03,
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "palm",
+     "size": [1.3, 1, 1.1],
+     "at": [-3.9, -2.1, 0]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "fingers",
+     "size": [0.6, 0.8, 0.6],
+     "at": [-3.5, -2.6, 0.3]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "thumb",
+     "size": [0.6, 0.8, 0.6],
+     "at": [-4.3, -2.6, 0.3]
+    },
+    {
+     "cut": "cylinder",
+     "name": "cleft",
+     "radius": 0.25,
+     "height": 2,
+     "axis": "x",
+     "at": [-3.9, -1.9, 0]
+    }
+   ]
+  },
+  {
+   "id": "okazaki",
+   "shape": "solid",
+   "color": "#f1c40f",
+   "label": "Okazaki fragments",
+   "ops": [
+    {
+     "add": "tube",
+     "name": "frag1",
+     "path": [
+      [-3.3, -1.75, 0],
+      [-5, -2, 0]
+     ],
+     "radius": 0.18
+    },
+    {
+     "add": "tube",
+     "name": "frag2",
+     "path": [
+      [-5.4, -2.05, 0],
+      [-7.8, -2.2, 0]
+     ],
+     "radius": 0.18
+    }
+   ]
+  },
+  {
+   "id": "ligase",
+   "shape": "solid",
+   "label": "Ligase",
+   "color": "#c0392b",
+   "material": "plastic",
+   "blend": 0.15,
+   "bumps": 0.03,
+   "ops": [
+    {
+     "add": "ellipsoid",
+     "name": "body",
+     "size": [0.8, 0.7, 0.8],
+     "at": [-5.2, -1.65, 0.2]
+    },
+    {
+     "add": "ellipsoid",
+     "name": "grip",
+     "size": [0.4, 0.5, 0.5],
+     "at": [-5.2, -2.05, 0.4]
+    }
+   ]
+  },
+  {
+   "id": "fl",
+   "shape": "flow",
+   "path": [
+    [6, 0, 0],
+    [1, 0, 0]
+   ],
+   "count": 8,
+   "size": 0.1,
+   "kind": "arrow"
+  }
+ ],
+ "steps": [
+  {
+   "id": "unzip",
+   "move": {
+    "helicase": [0.8, 0, 0]
+   },
+   "highlight": [
+    "helicase",
+    "helix"
+   ]
+  },
+  {
+   "id": "leadCopy",
+   "move": {
+    "polLead": [0.8, 0, 0]
+   },
+   "scale": {
+    "leading": 1.05
+   },
+   "highlight": [
+    "polLead",
+    "leading"
+   ]
+  },
+  {
+   "id": "lagCopy",
+   "move": {
+    "polLag": [-0.8, 0, 0]
+   },
+   "tint": {
+    "primer": "#ff6b5b",
+    "okazaki": "#ffd84a"
+   },
+   "highlight": [
+    "primase",
+    "primer",
+    "polLag",
+    "okazaki",
+    "ligase"
+   ]
+  }
+ ]
+}

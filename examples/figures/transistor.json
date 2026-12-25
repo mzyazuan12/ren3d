@@ -1,0 +1,246 @@
+{
+ "title": "n-channel MOSFET (cross-section)",
+ "units": "cm",
+ "size": [10, 4.6, 4],
+ "view": {
+  "from": [0.35, 0.3, 1]
+ },
+ "parts": [
+  {
+   "id": "body",
+   "shape": "solid",
+   "label": "P-type body",
+   "color": "#8a8f9c",
+   "material": "matte",
+   "blend": 0,
+   "ops": [
+    {
+     "add": "box",
+     "name": "block",
+     "size": [10, 2.8, 4],
+     "at": [0, 0.4, 0],
+     "round": 0.05
+    },
+    {
+     "name": "well_left",
+     "color": "#5d7fb8",
+     "cut": "cylinder",
+     "radius": 1.4,
+     "height": 4.2,
+     "axis": "z",
+     "at": [-3.2, 1.8, 0.1]
+    },
+    {
+     "name": "well_right",
+     "color": "#5d7fb8",
+     "cut": "cylinder",
+     "radius": 1.4,
+     "height": 4.2,
+     "axis": "z",
+     "at": [3.2, 1.8, 0.1]
+    },
+    {
+     "name": "holes",
+     "paint": "sphere",
+     "radius": 0.12,
+     "at": [-1.5, 0, 2],
+     "repeat": {
+      "count": 5,
+      "offset": [0.75, 0, 0]
+     },
+     "color": "#c25a72"
+    }
+   ]
+  },
+  {
+   "id": "source",
+   "shape": "solid",
+   "color": "#3f6fc4",
+   "material": "matte",
+   "label": "Source",
+   "ops": [
+    {
+     "add": "cylinder",
+     "name": "pocket",
+     "radius": 1.38,
+     "height": 4.04,
+     "axis": "z",
+     "at": [0, 0, 0]
+    },
+    {
+     "keep": "half",
+     "at": [0, 0, 0],
+     "normal": "-y"
+    }
+   ],
+   "at": [-3.2, 1.8, 0.02]
+  },
+  {
+   "id": "drain",
+   "shape": "solid",
+   "color": "#3f6fc4",
+   "material": "matte",
+   "label": "Drain",
+   "ops": [
+    {
+     "add": "cylinder",
+     "name": "pocket",
+     "radius": 1.38,
+     "height": 4.04,
+     "axis": "z",
+     "at": [0, 0, 0]
+    },
+    {
+     "keep": "half",
+     "at": [0, 0, 0],
+     "normal": "-y"
+    }
+   ],
+   "at": [3.2, 1.8, 0.02]
+  },
+  {
+   "id": "gate",
+   "shape": "box",
+   "size": [3.8, 0.7, 3.6],
+   "at": [0, 2.4, 0],
+   "round": 0.05,
+   "color": "#b8bcc4",
+   "material": "metal",
+   "label": "Gate"
+  },
+  {
+   "id": "oxide",
+   "shape": "box",
+   "size": [4.6, 0.25, 4],
+   "at": [0, 1.925, 0],
+   "color": "#cfe8f2",
+   "material": "glass",
+   "opacity": 0.75,
+   "label": "Oxide insulator"
+  },
+  {
+   "id": "source_contact",
+   "shape": "box",
+   "size": [1.3, 0.4, 3],
+   "at": [-3.6, 2.02, 0],
+   "round": 0.05,
+   "color": "#c9a55a",
+   "material": "metal"
+  },
+  {
+   "id": "drain_contact",
+   "shape": "box",
+   "size": [1.3, 0.4, 3],
+   "at": [3.6, 2.02, 0],
+   "round": 0.05,
+   "color": "#c9a55a",
+   "material": "metal"
+  },
+  {
+   "id": "channel",
+   "shape": "box",
+   "size": [3.6, 0.16, 4.1],
+   "at": [0, 1.72, 0.04],
+   "color": "#6fe3ff",
+   "material": "glow",
+   "label": "Channel",
+   "hidden": true
+  },
+  {
+   "id": "plus",
+   "shape": "text",
+   "text": "+ + +",
+   "at": [0, 2.5, 1.85],
+   "color": "#ff5a4a",
+   "hidden": true
+  },
+  {
+   "id": "electrons",
+   "shape": "flow",
+   "path": [
+    [-3.6, 1.5, 2.12],
+    [-2.2, 1.7, 2.12],
+    [-1.6, 1.72, 2.12],
+    [1.6, 1.72, 2.12],
+    [2.2, 1.7, 2.12],
+    [3.6, 1.5, 2.12]
+   ],
+   "count": 14,
+   "size": 0.13,
+   "kind": "dot",
+   "color": "#2a6bff",
+   "material": "glow",
+   "label": "Electrons",
+   "hidden": true
+  },
+  {
+   "id": "gate_contact",
+   "shape": "box",
+   "size": [1.4, 0.3, 2],
+   "at": [0, 2.9, 0],
+   "round": 0.05,
+   "color": "#c9a55a",
+   "material": "metal"
+  }
+ ],
+ "steps": [
+  {
+   "id": "current_flow",
+   "show": [
+    "channel",
+    "electrons",
+    "plus"
+   ],
+   "tint": {
+    "gate": "#ff8a6a"
+   },
+   "flow": {
+    "electrons": true
+   },
+   "highlight": [
+    "source",
+    "channel",
+    "drain",
+    "electrons"
+   ]
+  },
+  {
+   "id": "gate_off",
+   "hide": [
+    "channel",
+    "electrons",
+    "plus"
+   ],
+   "tint": {
+    "gate": false
+   },
+   "flow": {
+    "electrons": false
+   },
+   "highlight": [
+    "gate",
+    "channel"
+   ]
+  },
+  {
+   "id": "gate_on",
+   "show": [
+    "channel",
+    "electrons",
+    "plus"
+   ],
+   "tint": {
+    "gate": "#ff8a6a",
+    "channel": "#6fe3ff"
+   },
+   "flow": {
+    "electrons": false
+   },
+   "highlight": [
+    "gate",
+    "channel",
+    "electrons"
+   ]
+  }
+ ]
+}

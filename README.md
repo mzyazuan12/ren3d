@@ -4,10 +4,10 @@
 
 # ren3d
 
-**A 3D engine that builds labelled figures you can cut open, from a short list of shapes.**
+**A 3D engine from scratch, for AI agents to work with.**
 
-You write what to add and what to cut, as JSON. The engine makes one closed solid, names every part and labels it.<br>
-It was made so a language model can answer "how does a heart work?" by building one.
+An agent writes what to add and what to cut, as JSON. The engine makes one closed solid, names every part and labels it.<br>
+Ask how a heart works, and the agent can build one you can turn and cut open.
 
 <img src="https://img.shields.io/badge/licence-MIT-1d2430?style=flat-square" alt="MIT licence"> <img src="https://img.shields.io/badge/three.js-r128-1d2430?style=flat-square" alt="three.js r128"> <img src="https://img.shields.io/badge/build_step-none-1d2430?style=flat-square" alt="No build step">
 
@@ -21,12 +21,14 @@ It was made so a language model can answer "how does a heart work?" by building 
 
 ## What it does
 
+The solid modelling is written from scratch: the shapes, the joins, the mesh, the named parts and the cutaways. [three.js](https://threejs.org) draws the result on screen.
+
 - **Solids from operations.** Add, cut, keep and paint about a dozen kinds of shape, with soft or crisp joins. The result is one watertight mesh with sharp edges where they belong.
 - **Named regions.** Name an operation `aorta` and you can label it, color it, point at it or make it move, even though it is fused into the rest.
 - **Cutaways.** Open any solid along a plane and see real wall thickness, cavities and colored cut faces.
 - **Ready-made parts.** Gears, bearings, pistons, springs, belts, circuit parts, molecules, crystals, planets, surfaces and more.
 - **Motion and steps.** Spin, squeeze, flow, linked gears and cranks, and steps that show, hide or take apart.
-- **Forgiving input.** It repairs common slips in the JSON and says what is wrong in words a model can act on.
+- **Made for agents.** It comes with the prompt that teaches a model the format, repairs common slips in the JSON, and says what is wrong in words a model can act on.
 
 ## Get started
 
@@ -62,7 +64,7 @@ In your own page, copy the `src` folder and add one script:
 
 `create` resolves to a handle with `step`, `focus`, `highlight`, `explode`, `section`, `view`, `destroy` and more.
 
-### Let a model write the figure
+### Let an agent write the figure
 
 `src/guide.js` is the system prompt Ren uses. The model answers in JSON Lines, one part per line:
 

@@ -216,6 +216,7 @@
 .r3-label.is-sign{width:22px;height:22px;justify-content:center;border-radius:50%;font:700 15px/1 system-ui,-apple-system,sans-serif;color:#fff}
 .r3-label.is-num{width:22px;height:22px;justify-content:center;border-radius:50%;background:#3a3a3c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font:600 12.5px/1 system-ui,-apple-system,sans-serif;color:#ececec}
 .r3-legend{position:absolute;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px 14px;pointer-events:none;font:500 14.5px/1.3 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:#ececec}
+.r3-legend.is-light{color:#17181a}
 .r3-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .r3-legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#3a3a3c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#ececec;font:600 12px/1 system-ui,-apple-system,sans-serif}
 .r3-toolbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:rgba(23,23,23,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:.8;transition:opacity .2s ease}
@@ -614,6 +615,8 @@
     // unless the spec asks for controls. Inside the app: graphite tags.
     const transparentBackground = /^(transparent|none|clear)$/i.test(String(spec.background || options.background || ""));
     const overlay = options.theme === "overlay" || spec.theme === "overlay" || spec.theme === "light" || (transparentBackground && options.theme !== "board" && spec.theme !== "board");
+    // On a light page the legend's names are dark (the pale ones are for the dark board).
+    legend.classList.toggle("is-light", overlay && spec.backdrop !== "dark");
     if (overlay) stage.classList.add("is-overlay");
     if (overlay && spec.controls === undefined) spec.controls = [];
     let pmremTarget = null;
